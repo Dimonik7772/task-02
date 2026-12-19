@@ -10,6 +10,10 @@ Run after a code change:
 - `npm run lint`
 - `npm run format:check`
 
+## API description
+
+`docs/openapi.yaml` describes every endpoint. When an endpoint changes (path, request fields, constraints, responses, errors or a business rule), update the description in the same change.
+
 ## Reuse before writing new
 
 Request handling:
