@@ -181,13 +181,34 @@ paths:
       summary: List own items
       description: |
         Returns only the items of the current user, newest first. The list can
-        be filtered by status. Unknown query parameters are ignored.
+        be filtered by status and sorted by rating. Items without a rating,
+        completed or not, come last in both directions. Items with the same
+        rating, and items without a rating, are ordered newest first. The
+        whole list is sorted before it is split into pages. Unknown query
+        parameters are ignored.
       parameters:
         - name: status
           in: query
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: >-
+            Sort by rating. Without it, the list is ordered newest first.
+          schema:
+            type: string
+            enum: [rating]
+        - name: order
+          in: query
+          description: >-
+            Sort direction: `desc` is from 5 to 1, `asc` is from 1 to 5. With
+            `sort`, the default is `desc`. Allowed only together with `sort`;
+            without `sort` the response is `400`.
+          # No schema default: Swagger UI would send it even without `sort`.
+          schema:
+            type: string
+            enum: [asc, desc]
         - name: page
           in: query
           description: Page number. A page after the last one is empty.

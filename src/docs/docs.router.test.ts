@@ -20,4 +20,13 @@ describe("GET /docs/openapi.yaml", () => {
     expect(res.type).toBe("text/yaml");
     expect(res.text).toContain("openapi: 3.0.3");
   });
+
+  // Swagger UI sends a default, and `order` without `sort` is a 400.
+  it("gives the order parameter no default value", async () => {
+    const res = await request(app).get("/docs/openapi.yaml");
+
+    const order = /- name: order\b[\s\S]*?- name: page\b/.exec(res.text)?.[0];
+    expect(order).toBeDefined();
+    expect(order).not.toMatch(/^\s*default:/m);
+  });
 });
