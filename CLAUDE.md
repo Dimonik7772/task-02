@@ -44,3 +44,4 @@ Singletons: `env` (`src/config/env.ts`), `prisma` (`src/db/prisma.ts`), `logger`
 ## Docs
 
 - `PRD.md`: read before changing behavior (statuses, rating, deletion, privacy, list options) or adding a feature. It holds the business rules and planned features; ask the user before deciding a rule it does not cover.
+- `ROADMAP.md`: read before picking or starting a task.
