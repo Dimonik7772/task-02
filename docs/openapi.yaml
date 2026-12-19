@@ -181,12 +181,21 @@ paths:
       summary: List own items
       description: |
         Returns only the items of the current user, newest first. The list can
-        be filtered by status and sorted by rating. Items without a rating,
-        completed or not, come last in both directions. Items with the same
-        rating, and items without a rating, are ordered newest first. The
-        whole list is sorted before it is split into pages. Unknown query
-        parameters are ignored.
+        be filtered by type and by status, and sorted by rating. With both
+        filters, an item must match both. Items without a rating, completed or
+        not, come last in both directions. Items with the same rating, and
+        items without a rating, are ordered newest first. The list is filtered,
+        then sorted, then split into pages. `totalItems` and `totalPages`
+        count only the filtered items. Unknown query parameters are ignored.
       parameters:
+        - name: type
+          in: query
+          description: >-
+            Return only items of this type. One request filters by one type:
+            several values (also the same value twice), an empty value, an
+            unknown value or a different letter case return `400`.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: status
           in: query
           description: Return only items with this status.

@@ -12,7 +12,7 @@ A registered user who manages their own list. There are no other roles, and no a
 
 - Register, log in, log out, view the current account.
 - Add, view, edit and delete media items.
-- List own items, newest first, with pagination and a filter by status.
+- List own items, newest first, with pagination, a filter by type and a filter by status.
 - Sort the list by rating in either direction. Items without a rating, completed or not, come last in both directions.
 
 ## Business rules
@@ -50,4 +50,4 @@ A registered user who manages their own list. There are no other roles, and no a
 
 ## Planned
 
-- Filtering by type and search.
+- Search.
