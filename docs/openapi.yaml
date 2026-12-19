@@ -13,9 +13,10 @@ info:
 
     Each list is private: a user never sees or changes another user's items.
 
-    A request with `Content-Type: application/json` and a body that is not
-    valid JSON returns `400` on every endpoint of the API. This check runs
-    before the session check, so the answer is `400` also without a session.
+    An endpoint that reads a body returns `400` for a request with
+    `Content-Type: application/json` and a body that is not valid JSON. A
+    protected endpoint checks the session first, so without a session the
+    answer is `401`.
 
     In production mode the session cookie is `Secure`: a browser keeps it only
     over HTTPS or on `localhost`. Over plain HTTP on another address, later
@@ -149,27 +150,11 @@ paths:
         Ends the current session and clears the session cookie. Other sessions
         of the user stay active. Returns `204` even without a session.
 
-        The endpoint needs no body. If a request sends a body that is not valid
-        JSON as `application/json`, the answer is `400`.
+        The endpoint needs no body. A body is ignored.
       security: []
       responses:
         "204":
           description: Logged out. No response body.
-        "400":
-          description: The request has a body that is not valid JSON.
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/ValidationError"
-              example:
-                message: >-
-                  Expected property name or '}' in JSON at position 1 (line 1
-                  column 2)
-                errors:
-                  body:
-                    - >-
-                      Expected property name or '}' in JSON at position 1 (line
-                      1 column 2)
 
   /auth/me:
     get:

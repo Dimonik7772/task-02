@@ -18,6 +18,7 @@ Run after a code change:
 
 Request handling:
 
+- `express.json()` is not global: each router adds it where a body is read, after `authenticate` on protected routes.
 - `validate({ body, query, params })` in `src/middleware/validate.ts`: every input goes through it with a Zod schema.
 - `authenticate` and `getAuthUser(res)` in `src/middleware/authenticate.ts`: protect a route and read the current user.
 - `readSessionToken`, `setSessionCookie`, `clearSessionCookie` in the same file: all session cookie access.

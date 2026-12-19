@@ -1,4 +1,4 @@
-import { Router } from "express";
+import express, { Router } from "express";
 import { authenticate } from "../middleware/authenticate.ts";
 import { validate } from "../middleware/validate.ts";
 import { create, getById, list, remove, update } from "./media.controller.ts";
@@ -12,6 +12,8 @@ import {
 export const mediaRouter = Router();
 
 mediaRouter.use(authenticate);
+// After authenticate: a request without a session gets 401, not a parse error.
+mediaRouter.use(express.json());
 
 mediaRouter.get("/", validate({ query: listMediaQuerySchema }), list);
 mediaRouter.post("/", validate({ body: createMediaSchema }), create);

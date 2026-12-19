@@ -79,6 +79,15 @@ describe("POST /auth/login", () => {
 });
 
 describe("GET /auth/me", () => {
+  it("returns 401, not 400, for broken JSON without a session", async () => {
+    const res = await request(app)
+      .get("/auth/me")
+      .set("Content-Type", "application/json")
+      .send("{broken");
+
+    expect(res.status).toBe(401);
+  });
+
   it("returns the current user", async () => {
     const agent = request.agent(app);
     await agent.post("/auth/register").send(credentials);

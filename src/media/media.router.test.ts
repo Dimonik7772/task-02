@@ -17,6 +17,25 @@ beforeEach(async () => {
 });
 
 describe("POST /media", () => {
+  it("returns 401, not 400, for broken JSON without a session", async () => {
+    const res = await request(app)
+      .post("/media")
+      .set("Content-Type", "application/json")
+      .send("{broken");
+
+    expect(res.status).toBe(401);
+  });
+
+  it("returns 400 for broken JSON with a session", async () => {
+    const res = await agent
+      .post("/media")
+      .set("Content-Type", "application/json")
+      .send("{broken");
+
+    expect(res.status).toBe(400);
+    expect(res.body).toHaveProperty("errors.body");
+  });
+
   it("creates an item with the planned status by default", async () => {
     const res = await agent
       .post("/media")
