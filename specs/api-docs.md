@@ -45,7 +45,7 @@ Done when:
 
 ## Out of scope
 
-- Changing API behavior.
+- Changing API behavior. A later change is recorded in `specs/check-session-before-body.md`.
 - An automatic check that the description matches the code.
 - A general `500` error in the description.
 - Other statuses the API can return, such as `413` for a request body that is too large.

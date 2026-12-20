@@ -50,4 +50,4 @@ A registered user who manages their own list. There are no other roles, and no a
 
 ## Planned
 
-- Search.
+None.

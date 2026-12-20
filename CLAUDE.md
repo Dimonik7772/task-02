@@ -10,10 +10,6 @@ Run after a code change:
 - `npm run lint`
 - `npm run format:check`
 
-## API description
-
-`docs/openapi.yaml` describes every endpoint. When an endpoint changes (path, request fields, constraints, responses, errors or a business rule), update the description in the same change.
-
 ## Reuse before writing new
 
 Request handling:
@@ -51,3 +47,6 @@ Singletons: `env` (`src/config/env.ts`), `prisma` (`src/db/prisma.ts`), `logger`
 - `PRD.md`: read before changing behavior (statuses, rating, deletion, privacy, list options) or adding a feature. It holds the business rules and planned features; ask the user before deciding a rule it does not cover.
 - `ROADMAP.md`: read before picking or starting a task.
 - `specs/`: read the feature's spec before planning, implementing or changing that feature.
+- `docs/openapi.yaml`: describes every endpoint; update it in the same change as the code when an endpoint changes (path, request fields, constraints, responses, errors or a business rule).
+
+A change of API behavior outside the current task, even a small fix, is a separate task: add it to `ROADMAP.md` and write its spec in `specs/` before changing the code. A fix that restores behavior a spec already describes needs neither.
